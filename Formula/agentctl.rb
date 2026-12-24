@@ -8,8 +8,8 @@ class Agentctl < Formula
 
   desc "Manage containerized coding-agent CLIs for a Control Plane harness"
   homepage "https://github.com/rxdn-forge/agentctl-dist"
-  url "https://github.com/rxdn-forge/agentctl-dist/releases/download/v0.7.6/agentctl-0.7.6-py3-none-any.whl", using: :nounzip
-  sha256 "7a3df24086abbab676b3412d6e64c8ec26bd0603d5435c02a901df430b861187"
+  url "https://github.com/rxdn-forge/agentctl-dist/releases/download/v0.7.7/agentctl-0.7.7-py3-none-any.whl", using: :nounzip
+  sha256 "935eda0f3293d34fa46c9a096880f20b27c4fad5221a52f8c02d9512cf4440d7"
   license "MIT"
 
   depends_on "python@3.12"
@@ -44,7 +44,7 @@ class Agentctl < Formula
     EOS
     system libexec/"bin/python", "-m", "pip", "--python=#{libexec}/bin/python", "install",
            "--no-cache-dir", "--ignore-installed", "--only-binary=:all:",
-           "--constraint", buildpath/"constraints.txt", buildpath/"agentctl-0.7.6-py3-none-any.whl"
+           "--constraint", buildpath/"constraints.txt", buildpath/"agentctl-0.7.7-py3-none-any.whl"
     bin.install_symlink libexec/"bin/agentctl"
     bin.install_symlink libexec/"bin/actl"
     generate_completions_from_executable(bin/"agentctl", "completion")
@@ -58,8 +58,8 @@ class Agentctl < Formula
   end
 
   test do
-    assert_match "0.7.6", shell_output("#{bin}/agentctl --version")
-    assert_match "0.7.6", shell_output("#{bin}/actl --version")
+    assert_match "0.7.7", shell_output("#{bin}/agentctl --version")
+    assert_match "0.7.7", shell_output("#{bin}/actl --version")
     assert_match "Ed25519", shell_output("#{bin}/agentctl signing runtime")
     refute_empty shell_output("#{bin}/agentctl completion bash")
     refute_empty shell_output("#{bin}/agentctl completion zsh --prog actl")
